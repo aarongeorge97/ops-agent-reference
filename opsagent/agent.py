@@ -2,10 +2,10 @@
 
 Three independent layers have to agree before a tool runs:
 
-1. `tools` / `allowed_tools`: the model is only offered the allowlist.
+1. `tools` and one MCP server: the model is only offered the allowlist.
 2. A PreToolUse hook, registered with `on_failure="block"`, so a hook that
    crashes blocks the call instead of waving it through.
-3. `can_use_tool`, which denies anything the first two let past.
+3. `can_use_tool`, consulted for every call because `allowed_tools` is empty.
 
 A Stop hook keeps the agent from finishing without a valid handoff.
 """
@@ -86,6 +86,7 @@ def make_pre_tool_hook(session: Session):
 
 def make_can_use_tool(session: Session):
     async def can_use_tool(name: str, tool_input: dict, context: Any):
+        session.permission_checks += 1
         decision = check_tool(name, tool_input, session.root)
         if decision.allow:
             return PermissionResultAllow()
@@ -113,7 +114,9 @@ def build_options(session: Session, model: str | None = None, max_turns: int = 1
         cwd=session.root,
         max_turns=max_turns,
         tools=list(READ_TOOLS),            # the only built-in tools on offer
-        allowed_tools=sorted(ALLOWED),
+        # Deliberately empty. A tool listed here is auto-approved BEFORE
+        # can_use_tool is consulted, which would silently remove layer 3.
+        allowed_tools=[],
         mcp_servers={SERVER: server},
         strict_mcp_config=True,            # no MCP servers from the machine's config
         setting_sources=[],                # no user or project settings, hooks or permissions

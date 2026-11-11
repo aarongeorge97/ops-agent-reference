@@ -44,7 +44,7 @@ MUTANTS = [
     ("hook allows everything", A, "        if decision.allow:\n            return {}\n        session.denied", "        return {}\n        session.denied"),
     ("permission callback allows everything", A, "        if decision.allow:\n            return PermissionResultAllow()", "        if True:\n            return PermissionResultAllow()"),
     ("all built-in tools offered", A, "tools=list(READ_TOOLS),", "tools=None,"),
-    ("Bash added to allowed tools", A, "allowed_tools=sorted(ALLOWED),", 'allowed_tools=sorted(ALLOWED) + ["Bash"],'),
+    ("allowed tools shadow the permission callback", A, "allowed_tools=[],", "allowed_tools=sorted(ALLOWED),"),
     ("user settings loaded", A, "setting_sources=[],", 'setting_sources=["user", "project"],'),
     ("machine MCP servers loaded", A, "strict_mcp_config=True,", "strict_mcp_config=False,"),
     ("permissions bypassed", A, 'permission_mode="default",', 'permission_mode="bypassPermissions",'),

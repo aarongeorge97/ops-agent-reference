@@ -27,6 +27,7 @@ async def run(prompt: str, session: Session, model: str | None) -> int:
                         print(block.text)
 
     print()
+    print(f"Permission callback consulted {session.permission_checks} time(s)")
     if session.denied:
         print(f"Denied tool calls: {', '.join(session.denied)}")
     for path in session.drafts:

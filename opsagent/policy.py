@@ -90,6 +90,7 @@ class Session:
     outbox: str
     handoff: dict | None = None
     nudges: int = 0
+    permission_checks: int = 0
     denied: list[str] = field(default_factory=list)
     drafts: list[str] = field(default_factory=list)
 

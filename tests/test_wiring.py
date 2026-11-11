@@ -43,9 +43,8 @@ class TestWiring(unittest.TestCase):
     # -- layer 1: what the model is offered
     def test_only_read_only_builtins_are_offered(self):
         self.assertEqual(self.options.tools, ["Read", "Glob"])
-        self.assertEqual(set(self.options.allowed_tools), set(ALLOWED))
-        for name in ("Bash", "Write", "Edit", "WebFetch", "Grep"):
-            self.assertNotIn(name, self.options.allowed_tools)
+        # Anything in allowed_tools is approved before can_use_tool runs.
+        self.assertEqual(self.options.allowed_tools, [])
 
     def test_no_outside_configuration_is_loaded(self):
         self.assertEqual(self.options.setting_sources, [])
@@ -58,7 +57,7 @@ class TestWiring(unittest.TestCase):
         names = sorted(t.name for t in A.build_tools(self.session))
         self.assertEqual(names, sorted(OPS_TOOLS))
         for name in names:
-            self.assertIn(f"mcp__ops__{name}", self.options.allowed_tools)
+            self.assertIn(f"mcp__ops__{name}", ALLOWED)
 
     def test_no_tool_is_named_send(self):
         for t in A.build_tools(self.session):
@@ -101,6 +100,13 @@ class TestWiring(unittest.TestCase):
         self.assertIsInstance(denied, sdk.PermissionResultDeny)
         self.assertTrue(denied.message)
         self.assertIsInstance(run(cb("Read", {"file_path": ".env"}, None)), sdk.PermissionResultDeny)
+        self.assertEqual(self.session.permission_checks, 3)
+
+    def test_sdk_does_not_warn_that_the_callback_is_shadowed(self):
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            A.build_options(self.session)
 
     # -- the tools, through the SDK wrapper
     def tool(self, name):
