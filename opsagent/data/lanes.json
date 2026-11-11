@@ -1,0 +1,13 @@
+{
+  "north-loop": {"weeks": [
+    {"week": "W1", "stops": 120, "on_time": 111},
+    {"week": "W2", "stops": 128, "on_time": 122},
+    {"week": "W3", "stops": 131, "on_time": 119}
+  ]},
+  "river-run": {"weeks": [
+    {"week": "W1", "stops": 64, "on_time": 61},
+    {"week": "W2", "stops": 70, "on_time": 58},
+    {"week": "W3", "stops": 66, "on_time": 63}
+  ]},
+  "new-lane": {"weeks": []}
+}
