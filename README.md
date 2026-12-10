@@ -4,6 +4,8 @@
 
 A small reference agent on the [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) (Python) that shows how to make an agent's rules hold in code instead of in the prompt. It analyses synthetic delivery-lane data, drafts a message, and must end with a structured handoff.
 
+<p align="center"><img src="docs/how-it-works.svg" alt="Three layers must agree before a tool runs: tools offered, a PreToolUse hook that fails closed, and can_use_tool. A Stop hook demands a handoff." width="100%"></p>
+
 **Status: 51 offline tests, and two live runs against a model.** The first live run exposed a real wiring mistake, described below.
 
 ## The rules, and where each one is enforced
