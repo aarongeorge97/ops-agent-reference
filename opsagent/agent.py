@@ -23,7 +23,7 @@ from claude_agent_sdk import (
 )
 
 from . import tools as T
-from .policy import ALLOWED, OPS_TOOLS, READ_TOOLS, SERVER, Session, check_tool, stop_decision
+from .policy import OPS_TOOLS, READ_TOOLS, SERVER, Session, check_tool, stop_decision
 
 SYSTEM_PROMPT = """You are an operations analyst agent working on synthetic delivery-lane data.
 

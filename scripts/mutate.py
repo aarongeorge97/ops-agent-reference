@@ -69,7 +69,8 @@ def main():
             sys.exit("the unmodified tests fail; fix that first")
         for label, path, old, new in MUTANTS:
             full = os.path.join(base, path)
-            original = open(full, encoding="utf-8").read()
+            with open(full, encoding="utf-8") as handle:
+                original = handle.read()
             if original.count(old) != 1:
                 sys.exit(f"mutant '{label}' does not apply exactly once")
             with open(full, "w", encoding="utf-8") as handle:

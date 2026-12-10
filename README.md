@@ -1,6 +1,6 @@
 # ops-agent-reference
 
-[![ci](https://github.com/aarongeorge97/ops-agent-reference/actions/workflows/ci.yml/badge.svg)](https://github.com/aarongeorge97/ops-agent-reference/actions/workflows/ci.yml)
+[![ci](https://github.com/aarongeorge97/ops-agent-reference/actions/workflows/ci.yml/badge.svg)](https://github.com/aarongeorge97/ops-agent-reference/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/aarongeorge97/ops-agent-reference/badge)](https://scorecard.dev/viewer/?uri=github.com/aarongeorge97/ops-agent-reference) [![codeql](https://github.com/aarongeorge97/ops-agent-reference/actions/workflows/codeql.yml/badge.svg)](https://github.com/aarongeorge97/ops-agent-reference/actions/workflows/codeql.yml)
 
 A small reference agent on the [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) (Python) that shows how to make an agent's rules hold in code instead of in the prompt. It analyses synthetic delivery-lane data, drafts a message, and must end with a structured handoff.
 

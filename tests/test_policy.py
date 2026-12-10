@@ -148,7 +148,8 @@ class TestDraft(Base):
         self.assertTrue(self.draft(body="x" * (T.MAX_BODY + 1))[1])
 
     def test_module_has_no_way_to_send(self):
-        import opsagent.tools, opsagent.policy
+        import opsagent.policy
+        import opsagent.tools
         for module in (opsagent.tools, opsagent.policy):
             source = pathlib.Path(module.__file__).read_text()
             for word in ("smtplib", "urllib", "http.client", "requests", "socket", "subprocess", "os.system"):
@@ -199,7 +200,7 @@ class TestHandoff(Base):
 
 class TestStop(Base):
     def test_blocked_until_handoff_then_gives_up(self):
-        for i in range(MAX_NUDGES):
+        for _ in range(MAX_NUDGES):
             decision = stop_decision(self.session)
             self.assertFalse(decision.allow)
             self.assertIn("submit_handoff", decision.reason)

@@ -11,6 +11,7 @@ import unittest
 
 try:
     import claude_agent_sdk as sdk
+
     from opsagent import agent as A
 except ImportError:  # pragma: no cover
     sdk = None
