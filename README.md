@@ -2,7 +2,7 @@
 
 [![ci](https://github.com/aarongeorge97/ops-agent-reference/actions/workflows/ci.yml/badge.svg)](https://github.com/aarongeorge97/ops-agent-reference/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/aarongeorge97/ops-agent-reference/badge)](https://scorecard.dev/viewer/?uri=github.com/aarongeorge97/ops-agent-reference) [![codeql](https://github.com/aarongeorge97/ops-agent-reference/actions/workflows/codeql.yml/badge.svg)](https://github.com/aarongeorge97/ops-agent-reference/actions/workflows/codeql.yml)
 
-A small reference agent on the [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) (Python) that shows how to make an agent's rules hold in code instead of in the prompt. It analyses synthetic delivery-lane data, drafts a message, and must end with a structured handoff.
+**A small reference agent on the [Claude Agent SDK](https://docs.claude.com/en/api/agent-sdk/overview) (Python) whose rules hold in code, not in the prompt.** It analyses synthetic delivery-lane data, drafts a message, and must end with a structured handoff. The first version passed all 50 of its offline tests. The first live run still found a layer that never ran.
 
 <p align="center"><img src="docs/how-it-works.svg" alt="Three layers must agree before a tool runs: tools offered, a PreToolUse hook that fails closed, and can_use_tool. A Stop hook demands a handoff." width="100%"></p>
 
